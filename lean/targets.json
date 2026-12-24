@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "8541ad5809d4065463188234c63edb8b9da75ba012bb5478dc0e82787af2f037",
-      "source": {
-        "revision": "ee147176360105dc315b0f72d0cdb7873aa89038",
-        "path": "README.md",
-        "sha256": "bba49508eed15f53a5f4451e73ec9207702630c475b06bb79097a818a8e780d8",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A396357, revision thirty, lines two through five, eight and eleven through thirty one, the table, spiral diagram and eleventh label. The offset is on line thirty four.",
-        "prior_credit": "Scott R. Shannon supplied the table, diagrams and example. The coordinate rule follows Alienchisel’s axial description in Open Math Agents with the six neighbor differences listed explicitly."
-      },
       "reading": {
         "en": {
           "statement": "Use coordinates $(x,y)$ for hexagons, with the positive axes pointing east and northeast. The six neighbor steps in counterclockwise order are\n$$(0,1),\\ (-1,1),\\ (-1,0),\\ (0,-1),\\ (1,-1),\\ (1,0).$$\nStart at $(0,0)$ with $a(1)=2$. For each $r=1,2,\\ldots$, first visit $(r,1-r)$. From there take $r-1$ steps in the first direction above and $r$ steps in each of the remaining five directions in order. This lists the $6r$ cells of ring $r$.\n\nAt each new cell write the least unused positive integer having greatest common divisor greater than $1$ with **each** already filled neighbor. The common factors may differ. Let $a(n)$ be the label at the $n$th visit, counting the center.\n\nFor $1\\le n\\le 20000$, verify that $a(n)$ equals row $n$ of Scott R. Shannon’s table for A396357. All twenty thousand labels are included in the target. The first sixty eight, read across rows, are\n\n$(2,4,6,8,10,12,14,16,18,20)$  \n$(15,24,22,26,28,30,3,21,36,32)$  \n$(34,38,40,5,25,45,33,11,44,42)$  \n$(7,35,60,9,27,39,48,46,50,52)$  \n$(54,56,70,55,65,75,51,66,77,88)$  \n$(58,84,49,63,90,57,69,72,78,81)$  \n$(96,62,64,68,74,76,80,82)$\n\nThe earlier neighbors of the eleventh cell are exactly cells $3$ and $10$, with labels $6$ and $20$. The least possible label is $a(11)=15$.",
@@ -35,7 +23,43 @@
           "title": "六角螺旋的前两万个数",
           "value": "第十一格说明每个邻格可以分别满足公因数条件。整张表把这一规则延伸到更多圈。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The target stores differences from an initial value of zero. A nonnegative difference d is stored as twice d, a negative difference as twice its absolute value minus one. Base twenty six digits run from A to Z with a lowercase final digit. The last valid index is 19999. The example fixes the entire earlier neighborhood.",
+        "correspondence": {
+          "conclusion": "Each row gives the greedy label and the displayed example has exactly the stated earlier neighbors.",
+          "correspondence": "The internal index is one less than the printed index. The first ring starts east of the origin. On ring r the first five sides follow successively the lines x equals r, x plus y equals r, y equals r, x equals minus r and x plus y equals minus r. The last side runs east along y equals minus r. One more eastward step starts the next ring. These are the six branches of hexPlace, with the last branch also leaving the origin. hexTouch uses the full symmetric list of displacements. The target stores differences from an initial value of zero. A nonnegative difference d is stored as twice d, a negative difference as twice its absolute value minus one. Base twenty six digits run from A to Z with a lowercase final digit. The last valid index is 19999. The example fixes the entire earlier neighborhood.",
+          "definitions": "The center is row $1$ of the table. For example, $15$ shares the factor $3$ with $6$ and the factor $5$ with $20$.",
+          "hypotheses": "All positions from one to twenty thousand, with the specified two neighbors at position eleven.",
+          "reviewer": "site-review-hxgeFA66kplh6PtsBG9WxuaOiXl7jMjr9ILnryXVAP4",
+          "scope": "The target stores differences from an initial value of zero. A nonnegative difference d is stored as twice d, a negative difference as twice its absolute value minus one. Base twenty six digits run from A to Z with a lowercase final digit. The last valid index is 19999. The example fixes the entire earlier neighborhood.",
+          "source_statement": "Use coordinates $(x,y)$ for hexagons, with the positive axes pointing east and northeast. The six neighbor steps in counterclockwise order are\n$$(0,1),\\ (-1,1),\\ (-1,0),\\ (0,-1),\\ (1,-1),\\ (1,0).$$\nStart at $(0,0)$ with $a(1)=2$. For each $r=1,2,\\ldots$, first visit $(r,1-r)$. From there take $r-1$ steps in the first direction above and $r$ steps in each of the remaining five directions in order. This lists the $6r$ cells of ring $r$.\n\nAt each new cell write the least unused positive integer having greatest common divisor greater than $1$ with **each** already filled neighbor. The common factors may differ. Let $a(n)$ be the label at the $n$th visit, counting the center.\n\nFor $1\\le n\\le 20000$, verify that $a(n)$ equals row $n$ of Scott R. Shannon’s table for A396357. All twenty thousand labels are included in the target. The first sixty eight, read across rows, are\n\n$(2,4,6,8,10,12,14,16,18,20)$  \n$(15,24,22,26,28,30,3,21,36,32)$  \n$(34,38,40,5,25,45,33,11,44,42)$  \n$(7,35,60,9,27,39,48,46,50,52)$  \n$(54,56,70,55,65,75,51,66,77,88)$  \n$(58,84,49,63,90,57,69,72,78,81)$  \n$(96,62,64,68,74,76,80,82)$\n\nThe earlier neighbors of the eleventh cell are exactly cells $3$ and $10$, with labels $6$ and $20$. The least possible label is $a(11)=15$."
+        },
+        "dependencies": "Integer axial coordinates, hexagonal grid adjacency, least elements of sets of positive integers, greatest common divisors and a finite list for the tabulation.",
+        "domains": "The center is row $1$ of the table. For example, $15$ shares the factor $3$ with $6$ and the factor $5$ with $20$.",
+        "evidence": {
+          "audit_sha256": "403e89f438267543a5c410cee3773257d55c88724ce9e7c70ef132ae16430a0e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "065d3c2a2f50da47d0654df6ffbe103502e16b422edeb3e52681a85e7ae7f6af"
+        },
+        "nonvacuity": "The first two values are two and four. At internal index ten the two neighbors have indices two and nine.",
+        "preparer": "site-publication-ee147176360105dc315b0f72d0cdb7873aa89038",
+        "reviewer": "site-review-hxgeFA66kplh6PtsBG9WxuaOiXl7jMjr9ILnryXVAP4",
+        "source_sha256": "bba49508eed15f53a5f4451e73ec9207702630c475b06bb79097a818a8e780d8",
+        "target_digest": "8541ad5809d4065463188234c63edb8b9da75ba012bb5478dc0e82787af2f037"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A396357, revision thirty, lines two through five, eight and eleven through thirty one, the table, spiral diagram and eleventh label. The offset is on line thirty four.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon supplied the table, diagrams and example. The coordinate rule follows Alienchisel’s axial description in Open Math Agents with the six neighbor differences listed explicitly.",
+        "revision": "ee147176360105dc315b0f72d0cdb7873aa89038",
+        "sha256": "bba49508eed15f53a5f4451e73ec9207702630c475b06bb79097a818a8e780d8"
+      },
+      "state": "ready",
+      "target_digest": "8541ad5809d4065463188234c63edb8b9da75ba012bb5478dc0e82787af2f037"
     }
   }
 }
